@@ -1,0 +1,17 @@
+{
+  "counter": 6,
+  "nodes": {
+    "m1": { "id": "m1", "type": "project", "title": "Bike repair map", "summary": "A web map of community bike repair stations built from OpenStreetMap. Live on Vercel; next step is offline support.", "tags": ["osm", "web"], "date": "2026-11-02", "created": "2026-11-02T10:00:00Z" },
+    "m2": { "id": "m2", "type": "event", "title": "Flat tyre far from any shop", "summary": "Got a flat tyre 8 km from home with no repair shop open; this is where the bike repair map idea came from.", "tags": [], "date": "2026-10-20", "created": "2026-10-20T18:00:00Z" },
+    "m3": { "id": "m3", "type": "decision", "title": "Use city data packs instead of live Overpass", "summary": "Overpass was rate-limited during the demo, so the map now ships weekly city data packs built by a GitHub Action.", "tags": ["osm"], "date": "2026-11-10", "created": "2026-11-10T21:00:00Z" },
+    "m4": { "id": "m4", "type": "preference", "title": "Answers in short bullet points", "summary": "Prefers short, direct answers with bullet points and no compliments.", "tags": [], "date": "2026-09-01", "created": "2026-09-01T09:00:00Z" },
+    "m5": { "id": "m5", "type": "idea", "title": "Volunteer photo check-ins", "summary": "Let volunteers add a photo of a repair station; show it as 'volunteer, not verified'.", "tags": ["community"], "date": "2026-11-15", "created": "2026-11-15T20:00:00Z" },
+    "m6": { "id": "m6", "type": "person", "title": "Lena, beta tester", "summary": "Tested the map on her commute and reported that two stations were missing.", "tags": [], "date": "2026-11-12", "created": "2026-11-12T08:00:00Z" }
+  },
+  "links": [
+    { "from": "m1", "to": "m2", "relation": "came from", "date": "2026-11-02" },
+    { "from": "m3", "to": "m1", "relation": "part of", "date": "2026-11-10" },
+    { "from": "m5", "to": "m1", "relation": "idea for", "date": "2026-11-15" },
+    { "from": "m6", "to": "m1", "relation": "gave feedback on", "date": "2026-11-12" }
+  ]
+}

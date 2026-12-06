@@ -1,0 +1,12 @@
+{
+  "name": "portmem",
+  "version": "0.1.0",
+  "description": "Carry your AI memory, with the links between memories, from any assistant to any other.",
+  "license": "MIT",
+  "bin": { "portmem": "bin/portmem.js" },
+  "engines": { "node": ">=18.15" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["ai", "memory", "mcp", "portability", "context", "knowledge-graph"]
+}
