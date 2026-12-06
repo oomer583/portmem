@@ -33,6 +33,17 @@ Pasting is a one-time copy that starts going stale the moment you paste it. Over
 Tools the server gives the assistant: `portmem_profile`, `portmem_search`, `portmem_get` (with `depth: 2` to follow a chain),
 `portmem_remember` (refuses secrets and duplicates) and `portmem_link`.
 
+### Connect it: one command, every app
+
+```bash
+npx github:oomer583/portmem install
+```
+
+Finds the MCP apps on your computer (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Codex) and adds PortMem
+to each in its own format. Other servers in those files are kept, each file is backed up first (`*.before-portmem`),
+and files it cannot read safely are skipped, not rewritten. Memory goes to `~/.portmem/pack.json` (change with `--memory`).
+Undo with `npx github:oomer583/portmem uninstall`; your memory file stays.
+
 ### Connect it: one click (Claude Desktop)
 
 Download `portmem-0.1.0.mcpb` and double-click it (or drag it into Claude Desktop), click **Install**, pick a folder

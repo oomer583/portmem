@@ -7,6 +7,8 @@
 //   portmem from-octo <memory.json>  [-o pack.json] [--name Jarvis]
 //   portmem validate <pack.json>
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
+//   portmem install [--memory pack.json] [--only cursor,vscode]   add PortMem to every MCP client on this computer
+//   portmem uninstall                      remove it again (your memory file is kept)
 //   portmem serve <pack.json>              run the MCP server over stdio (Claude Desktop, Cursor...)
 //   portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1] [--forward http://127.0.0.1:3333]
 //                                          MCP over HTTP; token from PORTMEM_TOKEN; --forward shares one tunnel
@@ -71,6 +73,20 @@ function main(argv) {
       out(args, renderMarkdown(pack, { maxChars: max }));
       return 0;
     }
+    case 'install': {
+      const only = opt(argv, '--only');
+      const r = require('../src/install').install({ memory: opt(argv, '--memory'), only: only && only.split(',') });
+      for (const x of r.report) console.log((x.status === 'added' ? '  + ' : '    ') + x.client + ': ' + x.status + (x.reason ? ' (' + x.reason + ')' : ''));
+      const added = r.report.filter(x => x.status === 'added').length;
+      console.log(added ? '\nPortMem added to ' + added + ' app(s). Restart them to load it.\nYour memory file: ' + r.pack : '\nNo MCP apps found on this computer.');
+      return 0;
+    }
+    case 'uninstall': {
+      const r = require('../src/install').uninstall();
+      for (const x of r.report) console.log('  - ' + x.client + ': ' + x.status + (x.reason ? ' (' + x.reason + ')' : ''));
+      console.log('\nRemoved. Your memory is kept in ' + r.kept);
+      return 0;
+    }
     case 'serve': {
       if (!file) throw new Error('usage: portmem serve <pack.json>');
       require('../src/mcp/stdio').serveStdio(file);
@@ -89,7 +105,7 @@ function main(argv) {
     }
     default:
       console.log('PortMem: carry your AI memory, with its links, to any assistant.\n\n' +
-        'Commands: prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json> | serve-http <pack.json>\n' +
+        'Commands: install | uninstall | prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json> | serve-http <pack.json>\n' +
         'Add -o <file> to write output to a file.');
       return cmd ? 1 : 0;
   }
