@@ -49,7 +49,21 @@ Claude Desktop (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
 ```
 
 If the pack file does not exist yet, it is created on the first `portmem_remember`.
-Remote access (for ChatGPT, Gemini and Grok custom connectors) is next.
+### Connect it (remote, HTTP)
+
+ChatGPT, Gemini and Grok custom connectors need a public HTTPS address. Run the HTTP server on a machine
+you own and expose it with a tunnel (ngrok, Cloudflare Tunnel...):
+
+```bash
+export PORTMEM_TOKEN=$(node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))")
+node bin/portmem.js serve-http pack.json --port 8787     # listens on 127.0.0.1 only
+ngrok http 8787
+```
+
+- Clients that can send headers: `https://<tunnel>/mcp` with `Authorization: Bearer <token>`.
+- Clients that only take a URL: `https://<tunnel>/mcp/<token>`. Treat this URL like a password.
+
+Every request without the right token gets 401. The server listens on localhost by default, so only the tunnel reaches it.
 
 ## Quick start
 

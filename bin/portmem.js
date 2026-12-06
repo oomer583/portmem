@@ -8,6 +8,7 @@
 //   portmem validate <pack.json>
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
 //   portmem serve <pack.json>              run the MCP server over stdio (Claude Desktop, Cursor...)
+//   portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1]   MCP over HTTP for remote clients; token from PORTMEM_TOKEN
 
 const fs = require('fs');
 const { validate } = require('../src/pack');
@@ -75,9 +76,18 @@ function main(argv) {
       console.error('PortMem MCP server running on stdio for ' + file);
       return 0;
     }
+    case 'serve-http': {
+      if (!file) throw new Error('usage: portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1]');
+      require('../src/mcp/http').serveHttp(file, {
+        port: Number(opt(args, '--port')) || 8787,
+        host: opt(args, '--host') || '127.0.0.1',
+        token: process.env.PORTMEM_TOKEN,
+      });
+      return 0;
+    }
     default:
       console.log('PortMem: carry your AI memory, with its links, to any assistant.\n\n' +
-        'Commands: prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json>\n' +
+        'Commands: prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json> | serve-http <pack.json>\n' +
         'Add -o <file> to write output to a file.');
       return cmd ? 1 : 0;
   }
