@@ -19,6 +19,47 @@ PortMem moves your memory as a small graph:
      for any chat, custom instructions or project.
    - **Connect over MCP** (`portmem serve`): the assistant reads and writes the pack live.
 
+## The prompt: take your memory out of any assistant
+
+No install needed. Copy this into the assistant you are leaving (ChatGPT, Gemini, Claude, Grok...):
+
+````text
+I am moving to another AI assistant and want to take what you know about me with me.
+
+Write everything you remember about me from our conversations and your memory, as ONE JSON code block and nothing else. Use exactly this shape:
+
+```json
+{
+  "profile": {
+    "summary": "who I am in 2-4 sentences",
+    "preferences": ["how I like answers, one item each"],
+    "rules": ["things I asked you to always or never do"]
+  },
+  "nodes": [
+    {"id": "n1", "type": "project", "title": "short title", "summary": "what it is, why, current state", "date": "YYYY-MM-DD"}
+  ],
+  "edges": [
+    {"from": "n2", "to": "n1", "relation": "part of"}
+  ]
+}
+```
+
+Rules:
+- "type" is one of: event, project, decision, idea, person, note, preference, fact.
+- Add an edge whenever two items are connected: a decision that came from an event ("led to"), a task that belongs to a project ("part of"), a tool a project uses ("uses"), something that replaced something else ("replaced by"). The links matter as much as the items.
+- Leave "date" out if you do not know it. Do not invent facts.
+- Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
+````
+
+Save its answer as `answer.txt`, then turn it into a pack and give it to any assistant:
+
+```bash
+npx github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
+npx github:oomer583/portmem render pack.json --max-chars 12000 -o context.md   # paste this anywhere
+```
+
+Or keep `pack.json` as your live memory: `npx github:oomer583/portmem install --memory pack.json`.
+
 ## A prompt carries you. MCP remembers you.
 
 Pasting is a one-time copy that starts going stale the moment you paste it. Over MCP the pack stays alive:
