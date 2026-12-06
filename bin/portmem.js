@@ -8,7 +8,8 @@
 //   portmem validate <pack.json>
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
 //   portmem serve <pack.json>              run the MCP server over stdio (Claude Desktop, Cursor...)
-//   portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1]   MCP over HTTP for remote clients; token from PORTMEM_TOKEN
+//   portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1] [--forward http://127.0.0.1:3333]
+//                                          MCP over HTTP; token from PORTMEM_TOKEN; --forward shares one tunnel
 
 const fs = require('fs');
 const { validate } = require('../src/pack');
@@ -82,6 +83,7 @@ function main(argv) {
         port: Number(opt(args, '--port')) || 8787,
         host: opt(args, '--host') || '127.0.0.1',
         token: process.env.PORTMEM_TOKEN,
+        forward: opt(args, '--forward'),
       });
       return 0;
     }

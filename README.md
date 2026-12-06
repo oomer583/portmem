@@ -63,6 +63,16 @@ ngrok http 8787
 - Clients that can send headers: `https://<tunnel>/mcp` with `Authorization: Bearer <token>`.
 - Clients that only take a URL: `https://<tunnel>/mcp/<token>`. Treat this URL like a password.
 
+**Already running another server behind your one free tunnel?** Put PortMem in front of it:
+
+```bash
+node bin/portmem.js serve-http pack.json --port 8787 --forward http://127.0.0.1:3333
+ngrok http 8787      # instead of: ngrok http 3333
+```
+
+PortMem answers `https://<tunnel>/portmem/mcp/<token>`; every other request is streamed unchanged
+to the server on port 3333, so its address keeps working.
+
 Every request without the right token gets 401. The server listens on localhost by default, so only the tunnel reaches it.
 
 ## Quick start

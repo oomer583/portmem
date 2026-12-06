@@ -5,6 +5,9 @@
 //
 // A secret token is required. Clients that can send headers use "Authorization: Bearer <token>";
 // clients that only take a URL use https://host/mcp/<token>.
+//
+// With `forward`, PortMem shares one tunnel with another server: requests under /portmem/ are
+// answered here, everything else is streamed unchanged to the other server (e.g. an existing MCP).
 
 const http = require('http');
 const crypto = require('crypto');
@@ -18,13 +21,31 @@ function sameSecret(a, b) {
   return x.length === y.length && x.length > 0 && crypto.timingSafeEqual(x, y);
 }
 
-function createHttpServer(packFile, { token, log = () => {} } = {}) {
+function proxy(req, res, target, log) {
+  const t = new URL(target);
+  const up = http.request({
+    hostname: t.hostname, port: t.port || 80, method: req.method, path: req.url,
+    headers: { ...req.headers, host: req.headers.host },
+  }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+  up.on('error', (e) => {
+    log('forward failed: ' + e.message);
+    if (!res.headersSent) { res.writeHead(502, { 'Content-Type': 'text/plain' }); res.end('Upstream server is not reachable'); }
+    else res.destroy();
+  });
+  req.pipe(up);
+  res.on('close', () => up.destroy());
+}
+
+function createHttpServer(packFile, { token, forward, log = () => {} } = {}) {
   if (!token || token.length < 24) throw new Error('A token of at least 24 characters is required');
   const tools = makeTools(new Store(packFile));
   const sessions = new Set();
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
+    const base = forward ? '/portmem' : '';
+    if (forward && url.pathname !== base && !url.pathname.startsWith(base + '/')) return proxy(req, res, forward, log);
+    const pathname = url.pathname.slice(base.length) || '/';
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Headers': 'Authorization, Content-Type, Mcp-Session-Id, Mcp-Protocol-Version',
@@ -37,9 +58,9 @@ function createHttpServer(packFile, { token, log = () => {} } = {}) {
     };
 
     if (req.method === 'OPTIONS') return send(204);
-    if (url.pathname === '/health') return send(200, { ok: true, name: 'portmem' });
+    if (pathname === '/health') return send(200, { ok: true, name: 'portmem' });
 
-    const parts = url.pathname.split('/').filter(Boolean);
+    const parts = pathname.split('/').filter(Boolean);
     if (parts[0] !== 'mcp' || parts.length > 2) return send(404, { error: 'not found' });
     const bearer = /^Bearer\s+(.+)$/i.exec(req.headers.authorization || '');
     if (!sameSecret(parts[1] || (bearer && bearer[1]), token)) {
@@ -82,15 +103,17 @@ function createHttpServer(packFile, { token, log = () => {} } = {}) {
   });
 }
 
-function serveHttp(packFile, { port = 8787, host = '127.0.0.1', token } = {}) {
+function serveHttp(packFile, { port = 8787, host = '127.0.0.1', token, forward } = {}) {
   let generated = false;
   if (!token) { token = crypto.randomBytes(24).toString('base64url'); generated = true; }
   const log = (s) => console.error(new Date().toISOString() + ' ' + s);
-  const server = createHttpServer(packFile, { token, log });
+  const server = createHttpServer(packFile, { token, forward, log });
   server.listen(port, host, () => {
-    console.error('PortMem MCP over HTTP on http://' + host + ':' + port + '/mcp');
+    const base = forward ? '/portmem' : '';
+    console.error('PortMem MCP over HTTP on http://' + host + ':' + port + base + '/mcp');
+    if (forward) console.error('Everything outside ' + base + '/ is forwarded to ' + forward);
     if (generated) console.error('Token (keep it secret; set PORTMEM_TOKEN to reuse it): ' + token);
-    console.error('For clients that only take a URL: https://<your-tunnel>/mcp/<token>');
+    console.error('For clients that only take a URL: https://<your-tunnel>' + base + '/mcp/<token>');
   });
   return server;
 }
