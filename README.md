@@ -14,8 +14,42 @@ PortMem moves your memory as a small graph:
    (Octo-Arms / Jarvis today; more adapters coming).
 2. **Keep it as one open file**, a *context pack* ([spec](spec/context-pack-v0.1.md)): items, links and a short profile.
    Secrets are refused.
-3. **Give it to any assistant.** Paste the Markdown rendering (`portmem render`, with an optional size budget)
-   into any chat, custom instructions or project. Live search over MCP is planned for assistants that support it.
+3. **Give it to any assistant**, in one of two ways:
+   - **Paste** (works everywhere): `portmem render` turns the pack into Markdown, with an optional size budget,
+     for any chat, custom instructions or project.
+   - **Connect over MCP** (`portmem serve`): the assistant reads and writes the pack live.
+
+## A prompt carries you. MCP remembers you.
+
+Pasting is a one-time copy that starts going stale the moment you paste it. Over MCP the pack stays alive:
+
+| | Paste | MCP |
+| --- | --- | --- |
+| How much it can hold | What fits in one message | Thousands of items; only the relevant ones are fetched |
+| "Why did I decide this?" | The assistant has to guess from flat text | It follows the links: decision → came from → event → part of → project |
+| New things you learn | Lost when the chat ends | Written back into the pack, already linked |
+| Two assistants at once | Two copies that drift apart | Both read and write the same file |
+
+Tools the server gives the assistant: `portmem_profile`, `portmem_search`, `portmem_get` (with `depth: 2` to follow a chain),
+`portmem_remember` (refuses secrets and duplicates) and `portmem_link`.
+
+### Connect it (local, stdio)
+
+Claude Desktop (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "portmem": {
+      "command": "node",
+      "args": ["/full/path/to/portmem/bin/portmem.js", "serve", "/full/path/to/pack.json"]
+    }
+  }
+}
+```
+
+If the pack file does not exist yet, it is created on the first `portmem_remember`.
+Remote access (for ChatGPT, Gemini and Grok custom connectors) is next.
 
 ## Quick start
 

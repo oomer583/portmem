@@ -7,6 +7,7 @@
 //   portmem from-octo <memory.json>  [-o pack.json] [--name Jarvis]
 //   portmem validate <pack.json>
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
+//   portmem serve <pack.json>              run the MCP server over stdio (Claude Desktop, Cursor...)
 
 const fs = require('fs');
 const { validate } = require('../src/pack');
@@ -68,9 +69,15 @@ function main(argv) {
       out(args, renderMarkdown(pack, { maxChars: max }));
       return 0;
     }
+    case 'serve': {
+      if (!file) throw new Error('usage: portmem serve <pack.json>');
+      require('../src/mcp/stdio').serveStdio(file);
+      console.error('PortMem MCP server running on stdio for ' + file);
+      return 0;
+    }
     default:
       console.log('PortMem: carry your AI memory, with its links, to any assistant.\n\n' +
-        'Commands: prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N]\n' +
+        'Commands: prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json>\n' +
         'Add -o <file> to write output to a file.');
       return cmd ? 1 : 0;
   }
