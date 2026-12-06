@@ -44,6 +44,52 @@ to each in its own format. Other servers in those files are kept, each file is b
 and files it cannot read safely are skipped, not rewritten. Memory goes to `~/.portmem/pack.json` (change with `--memory`).
 Undo with `npx github:oomer583/portmem uninstall`; your memory file stays.
 
+#### Only want it in one app? Use `--only <id>`:
+
+##### Claude Desktop
+
+```bash
+npx github:oomer583/portmem install --only claude-desktop
+```
+
+##### Claude Code
+
+```bash
+npx github:oomer583/portmem install --only claude-code
+```
+
+##### Cursor
+
+```bash
+npx github:oomer583/portmem install --only cursor
+```
+
+##### VS Code
+
+```bash
+npx github:oomer583/portmem install --only vscode
+```
+
+##### Windsurf
+
+```bash
+npx github:oomer583/portmem install --only windsurf
+```
+
+##### Gemini CLI
+
+```bash
+npx github:oomer583/portmem install --only gemini-cli
+```
+
+##### Codex
+
+```bash
+npx github:oomer583/portmem install --only codex
+```
+
+Several at once: `--only cursor,vscode`.
+
 ### Connect it: one click (Claude Desktop)
 
 Download `portmem-0.1.0.mcpb` and double-click it (or drag it into Claude Desktop), click **Install**, pick a folder
