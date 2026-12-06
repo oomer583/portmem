@@ -21,7 +21,11 @@ PortMem moves your memory as a small graph:
 
 ## The prompt: take your memory out of any assistant
 
-No install needed. Copy this into the assistant you are leaving (ChatGPT, Gemini, Claude, Grok...):
+No install needed.
+
+### Step 1: Copy this prompt into the assistant you are leaving
+
+Works in ChatGPT, Gemini, Claude, Grok and others.
 
 ````text
 I am moving to another AI assistant and want to take what you know about me with me.
@@ -51,14 +55,27 @@ Rules:
 - Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
 ````
 
-Save its answer as `answer.txt`, then turn it into a pack and give it to any assistant:
+### Step 2: Turn the answer into a memory file
+
+Save the assistant's answer as `answer.txt`, then run:
 
 ```bash
 npx github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
-npx github:oomer583/portmem render pack.json --max-chars 12000 -o context.md   # paste this anywhere
 ```
 
-Or keep `pack.json` as your live memory: `npx github:oomer583/portmem install --memory pack.json`.
+### Step 3: Paste your memory into any other assistant
+
+This makes `context.md`, a text you can paste into any chat, custom instructions or project:
+
+```bash
+npx github:oomer583/portmem render pack.json --max-chars 12000 -o context.md
+```
+
+### Or: keep it as live memory in your apps
+
+```bash
+npx github:oomer583/portmem install --memory pack.json
+```
 
 ## A prompt carries you. MCP remembers you.
 
