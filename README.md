@@ -102,45 +102,45 @@ to each in its own format. Other servers in those files are kept, each file is b
 and files it cannot read safely are skipped, not rewritten. Memory goes to `~/.portmem/pack.json` (change with `--memory`).
 Undo with `npx github:oomer583/portmem uninstall`; your memory file stays.
 
-#### Only want it in one app? Use `--only <id>`:
+Only want it in one app? Use `--only <id>`:
 
-##### Claude Desktop
+#### Claude Desktop
 
 ```bash
 npx github:oomer583/portmem install --only claude-desktop
 ```
 
-##### Claude Code
+#### Claude Code
 
 ```bash
 npx github:oomer583/portmem install --only claude-code
 ```
 
-##### Cursor
+#### Cursor
 
 ```bash
 npx github:oomer583/portmem install --only cursor
 ```
 
-##### VS Code
+#### VS Code
 
 ```bash
 npx github:oomer583/portmem install --only vscode
 ```
 
-##### Windsurf
+#### Windsurf
 
 ```bash
 npx github:oomer583/portmem install --only windsurf
 ```
 
-##### Gemini CLI
+#### Gemini CLI
 
 ```bash
 npx github:oomer583/portmem install --only gemini-cli
 ```
 
-##### Codex
+#### Codex
 
 ```bash
 npx github:oomer583/portmem install --only codex
@@ -190,24 +190,28 @@ to the server on port 3333, so its address keeps working.
 
 Every request without the right token gets 401. The server listens on localhost by default, so only the tunnel reaches it.
 
-## Quick start
+## From source (developers)
 
-Needs Node 18.15 or newer. No dependencies.
+To move your memory, use [the prompt steps](#the-prompt-take-your-memory-out-of-any-assistant) above.
+To work on PortMem itself: needs Node 18.15 or newer, no dependencies.
 
 ```bash
-node bin/portmem.js prompt                      # copy this into your old assistant
-node bin/portmem.js from-answer answer.txt -o pack.json --name ChatGPT
-node bin/portmem.js render pack.json --max-chars 12000 -o context.md
+git clone https://github.com/oomer583/portmem
+cd portmem
+npm test
 ```
 
-From an Octo-Arms memory file:
+Import an Octo-Arms memory file:
 
 ```bash
 node bin/portmem.js from-octo memory.json -o pack.json --name Jarvis
-node bin/portmem.js validate pack.json
 ```
 
-Run the tests with `npm test`.
+Check a pack:
+
+```bash
+node bin/portmem.js validate pack.json
+```
 
 ## Status
 
