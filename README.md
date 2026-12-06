@@ -33,7 +33,12 @@ Pasting is a one-time copy that starts going stale the moment you paste it. Over
 Tools the server gives the assistant: `portmem_profile`, `portmem_search`, `portmem_get` (with `depth: 2` to follow a chain),
 `portmem_remember` (refuses secrets and duplicates) and `portmem_link`.
 
-### Connect it (local, stdio)
+### Connect it: one click (Claude Desktop)
+
+Download `portmem-0.1.0.mcpb` and double-click it (or drag it into Claude Desktop), click **Install**, pick a folder
+for your memory. Nothing to copy, no tunnel, no key. To build the file yourself: `npx @anthropic-ai/mcpb pack . portmem-0.1.0.mcpb`.
+
+### Connect it by hand (local, stdio)
 
 Claude Desktop (`claude_desktop_config.json`) or Cursor (`.cursor/mcp.json`):
 

@@ -1,0 +1,7 @@
+.git/
+test/
+scripts/
+examples/
+spec/
+*.mcpb
+.gitignore

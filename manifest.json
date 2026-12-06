@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.2",
+  "name": "portmem",
+  "display_name": "PortMem",
+  "version": "0.1.0",
+  "description": "Your AI memory, with the links between memories, in one open file any assistant can search, follow and write to.",
+  "long_description": "PortMem keeps your memory as a small graph in one JSON file that you own. Claude can search it, follow links two steps deep to answer 'why did I decide this?', and save new things you ask it to remember, linked to what is already there. Secrets are refused. The same file can be moved to any other assistant.",
+  "author": { "name": "Ömer", "url": "https://github.com/oomer583" },
+  "repository": { "type": "git", "url": "https://github.com/oomer583/portmem" },
+  "homepage": "https://github.com/oomer583/portmem",
+  "license": "MIT",
+  "keywords": ["memory", "portability", "knowledge graph", "context"],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/portmem.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/portmem.js", "serve", "${user_config.memory_folder}/pack.json"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "portmem_profile", "description": "Who you are, how you like answers, your rules" },
+    { "name": "portmem_search", "description": "Search your memory" },
+    { "name": "portmem_get", "description": "Open an item and follow its links" },
+    { "name": "portmem_remember", "description": "Save something new, linked to what exists" },
+    { "name": "portmem_link", "description": "Connect two items" }
+  ],
+  "user_config": {
+    "memory_folder": {
+      "type": "directory",
+      "title": "Memory folder",
+      "description": "Where your memory file (pack.json) lives. If it is empty, PortMem starts a new memory there.",
+      "required": true,
+      "default": "${DOCUMENTS}/PortMem"
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.15.0" }
+  }
+}
