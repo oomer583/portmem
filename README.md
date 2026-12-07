@@ -220,6 +220,13 @@ Check a pack:
 node bin/portmem.js validate pack.json
 ```
 
+## Roadmap
+
+- **Attachments by reference:** an item can point to a file or link (a design doc, a screenshot), so the assistant knows where to look.
+- **Carry the files themselves:** small files travel inside the pack, so moving to a new assistant brings the documents too.
+- **More import adapters:** ChatGPT `conversations.json` and other exports.
+- **Easier remote setup** for web assistants (sign-in instead of copying a token).
+
 ## Status
 
 Early (v0.1), built for the BUILD 4 ALL hackathon (December 2026), with AI-assisted coding.
