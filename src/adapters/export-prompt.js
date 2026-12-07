@@ -29,7 +29,9 @@ Rules:
 - "type" is one of: ${NODE_TYPES.join(', ')}.
 - Add an edge whenever two items are connected: a decision that came from an event ("led to"), a task that belongs to a project ("part of"), a tool a project uses ("uses"), something that replaced something else ("replaced by"). The links matter as much as the items.
 - Leave "date" out if you do not know it. Do not invent facts.
-- Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.`;
+- Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
+- Leave out personal details: health and medical information, body measurements, income and money, family matters and daily routines.
+# Want those personal details in your memory too? Delete the line above before pasting.`;
 
 function extractJson(text) {
   const s = String(text || '');

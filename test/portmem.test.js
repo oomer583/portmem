@@ -90,3 +90,10 @@ test('markdown keeps links and respects a character budget', () => {
   assert.match(small, /left out to fit/);
   assert.match(small, /\[m1\]/, 'the most connected node is kept');
 });
+
+test('the export prompt leaves out personal details by default, with a line the user can delete', () => {
+  const lines = EXPORT_PROMPT.split('\n');
+  const i = lines.findIndex(l => /health and medical/.test(l) && /income/.test(l) && /family/.test(l));
+  assert.ok(i > 0, 'privacy rule exists on one line');
+  assert.match(lines[i + 1], /^# .*Delete the line above/);
+});

@@ -27,6 +27,8 @@ No install needed.
 
 Works in ChatGPT, Gemini, Claude, Grok and others.
 
+It leaves out personal details such as health, family and income. Want them in your memory too? Delete the line that starts with "Leave out personal details" before pasting.
+
 ````text
 I am moving to another AI assistant and want to take what you know about me with me.
 
@@ -53,6 +55,8 @@ Rules:
 - Add an edge whenever two items are connected: a decision that came from an event ("led to"), a task that belongs to a project ("part of"), a tool a project uses ("uses"), something that replaced something else ("replaced by"). The links matter as much as the items.
 - Leave "date" out if you do not know it. Do not invent facts.
 - Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
+- Leave out personal details: health and medical information, body measurements, income and money, family matters and daily routines.
+# Want those personal details in your memory too? Delete the line above before pasting.
 ````
 
 ### Step 2: Turn the answer into a memory file
