@@ -19,6 +19,8 @@ PortMem moves your memory as a small graph:
      for any chat, custom instructions or project.
    - **Connect over MCP** (`portmem serve`): the assistant reads and writes the pack live.
 
+**Try it in your browser, no install:** [PortMem Playground](https://oomer583.github.io/portmem/): load a demo memory or your own export, watch the exact tool calls an assistant makes, and follow the links behind a decision. Nothing is uploaded.
+
 ## The prompt: take your memory out of any assistant
 
 No install needed.

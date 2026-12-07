@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortMem Playground</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Try PortMem in your browser: search a memory, follow the links behind a decision, and get a paste-ready text. Nothing is uploaded.">
+<style>
+:root{--bg:#141414;--panel:#1c1c1c;--line:#2c2c2c;--text:#ececec;--dim:#9a9a9a;--accent:#f0a868;--code:#0d0d0d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+header{max-width:1100px;margin:0 auto;padding:40px 24px 8px}
+h1{font-size:40px;margin:0;letter-spacing:-1px}h1 span{color:var(--accent)}
+.lead{color:#cfcfcf;margin:8px 0 0;max-width:760px}
+.private{display:inline-block;margin-top:14px;font-size:14px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+main{max-width:1100px;margin:0 auto;padding:16px 24px 64px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button,.btn{background:#262626;color:var(--text);border:1px solid #3a3a3a;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text]{flex:1;min-width:220px;background:#111;color:var(--text);border:1px solid #3a3a3a;border-radius:10px;padding:10px 14px;font:inherit}
+#drop{border:2px dashed #3a3a3a;border-radius:12px;padding:14px 18px;color:var(--dim)}
+#drop.over{border-color:var(--accent);color:var(--text)}
+.status{color:var(--dim);font-size:14px;margin-top:10px}
+.status b{color:var(--text)}
+.err{color:#ff8a80}
+nav.tabs{display:flex;gap:6px;margin-top:22px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--dim);padding:10px 14px}
+nav.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.tab{display:none}.tab.on{display:block}
+.presets button{font-size:15px}
+.step{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:14px 0}
+.step.on{border-left-color:var(--accent)}
+.call{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:14px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-block}
+.call em{font-style:normal;color:var(--accent)}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:6px}
+ul.hits{list-style:none;padding:0;margin:8px 0}
+ul.hits li{padding:6px 0;border-bottom:1px solid #242424}
+.type{font-size:12px;color:#1a1a1a;background:#bdbdbd;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:600}
+.type.decision{background:var(--accent)}.type.event{background:#8fc1ff}.type.project{background:#9be29b}.type.person{background:#e3b1ff}.type.idea{background:#ffe08a}
+.item{background:#181818;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.item h3{margin:0 0 6px;font-size:18px}
+.meta{color:var(--dim);font-size:13px}
+.links{margin:10px 0 0;padding:0;list-style:none}
+.links li{margin:6px 0}
+.rel{color:var(--accent);font-family:ui-monospace,monospace;font-size:13px}
+.next{margin:4px 0 0 22px;color:var(--dim);font-size:14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;text-decoration-color:#555;cursor:pointer;font:inherit}
+.linkbtn:hover{text-decoration-color:var(--accent)}
+.answer{background:#1f1a14;border:1px solid #4a3a28;border-radius:12px;padding:14px 16px;margin-top:16px}
+textarea{width:100%;min-height:320px;background:var(--code);color:#ddd;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,"DejaVu Sans Mono",monospace}
+.crumbs{color:var(--dim);font-size:14px;margin-bottom:6px}
+footer{max-width:1100px;margin:0 auto;padding:0 24px 40px;color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.step{transition:border-color .3s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Port<span>Mem</span> Playground</h1>
+  <p class="lead">See what an assistant does with your memory over MCP: search it, follow the links behind a decision, and get a text you can paste into any chat. No install, no account.</p>
+  <span class="private">Runs entirely in your browser. Your file is never uploaded.</span>
+</header>
+<main>
+  <section class="card" aria-labelledby="load-h">
+    <h2 id="load-h" style="margin:0 0 12px;font-size:20px">1. Load a memory</h2>
+    <div class="row">
+      <button class="primary" id="demo">Load the demo memory</button>
+      <label class="btn" for="file">Open your portmem-export.json</label>
+      <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+      <div id="drop">…or drop the file here</div>
+    </div>
+    <div class="status" id="status" role="status">The demo is a made-up person, Denise, who builds a sailing app. No file yet? Get one with <a href="https://github.com/oomer583/portmem#the-prompt-take-your-memory-out-of-any-assistant">the export prompt</a>.</div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Playground sections">
+    <button role="tab" aria-selected="true" aria-controls="t-ask" id="b-ask">2. Ask like an assistant</button>
+    <button role="tab" aria-selected="false" aria-controls="t-explore" id="b-explore">Explore the links</button>
+    <button role="tab" aria-selected="false" aria-controls="t-paste" id="b-paste">Paste anywhere</button>
+  </nav>
+
+  <section class="tab on card" id="t-ask" role="tabpanel" aria-labelledby="b-ask">
+    <p style="margin-top:0">Pick a question. You will see the exact tool calls an assistant makes through PortMem, and what it gets back.</p>
+    <div class="row presets" id="presets"></div>
+    <div class="row" style="margin-top:12px">
+      <input type="text" id="q" placeholder="Or type words to search, e.g. outage" aria-label="Search words">
+      <button id="ask">Ask</button>
+    </div>
+    <div id="trace" aria-live="polite"></div>
+  </section>
+
+  <section class="tab card" id="t-explore" role="tabpanel" aria-labelledby="b-explore">
+    <div class="row"><input type="text" id="sq" placeholder="Search the memory" aria-label="Search the memory"></div>
+    <ul class="hits" id="hits"></ul>
+    <div class="crumbs" id="crumbs"></div>
+    <div id="view"></div>
+  </section>
+
+  <section class="tab card" id="t-paste" role="tabpanel" aria-labelledby="b-paste">
+    <p style="margin-top:0">For assistants without MCP: this text holds your profile and the best-connected items, links included. A prompt carries you; MCP remembers you.</p>
+    <div class="row">
+      <label for="budget">Size limit</label>
+      <select id="budget"><option value="4000">4,000 characters</option><option value="12000" selected>12,000 characters</option><option value="0">No limit</option></select>
+      <button id="copy">Copy</button><span class="meta" id="copied" role="status"></span>
+    </div>
+    <textarea id="md" readonly aria-label="Paste-ready memory text" style="margin-top:12px"></textarea>
+  </section>
+</main>
+<footer>PortMem is open source (MIT): <a href="https://github.com/oomer583/portmem">github.com/oomer583/portmem</a>. To give a real assistant live access, install the MCP server: <code>npx -y github:oomer583/portmem install</code>.</footer>
+
+<script src="portmem.js"></script>
+<script>
+"use strict";
+const P = window.PortMem, $ = (id) => document.getElementById(id);
+let pack = null;
+
+// Build DOM from data with textContent only: an imported file can never inject HTML.
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v; else if (k === 'on') e.addEventListener('click', v); else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+const typeTag = (t) => el('span', { class: 'type ' + t }, t);
+const call = (name, args) => el('div', { class: 'call' }, el('em', {}, name), '(' + Object.entries(args).map(([k, v]) => k + ': ' + JSON.stringify(v)).join(', ') + ')');
+
+function setPack(p, label) {
+  const v = P.pack.validate(p);
+  if (!v.ok) throw new Error('This file is not a valid memory: ' + v.errors.slice(0, 2).join('; '));
+  pack = p;
+  $('status').replaceChildren(el('b', {}, label), ' · ' + p.nodes.length + ' items · ' + p.edges.length + ' links');
+  renderPresets(); $('trace').replaceChildren(); $('view').replaceChildren(); $('crumbs').textContent = '';
+  runSearch(''); renderMd();
+}
+
+function loadText(text, name) {
+  let p;
+  try {
+    const j = JSON.parse(text);
+    if (j && j.portmem) p = j;                                                         // already a pack
+    else if (j && j.nodes && !Array.isArray(j.nodes) && Array.isArray(j.links)) p = P.octo.fromOctoArms(j, { name }).pack; // Octo-Arms file
+  } catch {}
+  if (!p) p = P.exportPrompt.fromExportAnswer(text, { name }).pack;                    // an assistant's answer (JSON block or file)
+  setPack(p, name);
+}
+
+function fail(e) { $('status').replaceChildren(el('span', { class: 'err' }, e.message)); }
+
+$('demo').addEventListener('click', async () => {
+  try { const r = await fetch('demo-pack.json'); setPack(await r.json(), 'Demo memory: Denise (made-up person)'); } catch (e) { fail(e); }
+});
+function readFile(f) { const r = new FileReader(); r.onload = () => { try { loadText(r.result, f.name.replace(/\.(json|txt)$/i, '')); } catch (e) { fail(e); } }; r.readAsText(f); }
+$('file').addEventListener('change', (e) => e.target.files[0] && readFile(e.target.files[0]));
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+drop.addEventListener('drop', (e) => { e.preventDefault(); e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]); });
+
+// Tabs
+const tabs = ['ask', 'explore', 'paste'];
+tabs.forEach(t => $('b-' + t).addEventListener('click', () => tabs.forEach(u => {
+  $('b-' + u).setAttribute('aria-selected', String(u === t)); $('t-' + u).classList.toggle('on', u === t);
+})));
+
+// "Ask like an assistant": show the real calls and results, step by step.
+const STOP = new Set('a an the and or of to in on for with from about why what who when where how did do does i my me was is are it that this which next'.split(' '));
+const words = (q) => q.split(/[^\p{L}\p{N}-]+/u).filter(w => w.length > 1 && !STOP.has(w.toLowerCase())).join(' ');
+const DEMO_Q = [
+  { q: 'Why did I move from OpenWeather to Open-Meteo?', s: 'OpenWeather Open-Meteo' },
+  { q: "What's next for Tidewatch?", s: 'next steps Tidewatch' },
+  { q: 'Why does the app work offline?', s: 'offline' },
+];
+function renderPresets() {
+  const qs = pack && pack.nodes.some(n => n.id === 'd1' && /Tidewatch/.test(n.title)) ? DEMO_Q : [];
+  $('presets').replaceChildren(...qs.map(x => el('button', { on: () => ask(x.q, x.s) }, x.q)));
+  if (!qs.length) $('presets').replaceChildren(el('span', { class: 'meta' }, 'Type a few words below, for example the name of a project.'));
+}
+function ask(question, query) {
+  if (!pack) return fail(new Error('Load a memory first.'));
+  query = query || words(question);
+  const T = $('trace'); T.replaceChildren();
+  T.append(el('div', { class: 'step on' }, el('div', { class: 'label' }, 'Step 1 · the assistant searches your memory'), call('portmem_search', { query })));
+  const hits = P.graph.search(pack, { query, limit: 5 });
+  if (!hits.length) { T.append(el('p', {}, 'Nothing found. An assistant would say it does not know, instead of guessing.')); return; }
+  T.lastChild.append(el('ul', { class: 'hits' }, hits.map(h => el('li', {}, typeTag(h.type), h.title, el('span', { class: 'meta' }, '  ' + h.id + ' · ' + h.links + ' links')))));
+  const top = hits[0];
+  T.append(el('div', { class: 'step on' }, el('div', { class: 'label' }, 'Step 2 · it opens the best match and follows the links two steps'), call('portmem_get', { id: top.id, depth: 2 }), itemCard(P.graph.get(pack, { id: top.id, depth: 2 }), true)));
+  T.append(el('div', { class: 'answer' }, el('div', { class: 'label' }, 'Step 3 · what the assistant can now answer'), el('p', { style: 'margin:0' }, explain(top.id))));
+}
+// A plain-language summary built only from the memory: the item, then what it came from and led to.
+function explain(id) {
+  const g = P.graph.get(pack, { id, depth: 1 });
+  const from = g.links.filter(l => l.direction === 'in' && /led to|came from|caused/.test(l.relation)).map(l => l.title);
+  const led = g.links.filter(l => l.direction === 'out' && /led to/.test(l.relation)).map(l => l.title);
+  const why = g.links.filter(l => l.direction === 'in' && !/led to|came from|caused/.test(l.relation)).map(l => l.title + ' (' + l.relation + ')');
+  let s = g.title + ': ' + g.summary;
+  if (from.length) s += ' It came from: ' + from.join('; ') + '.';
+  if (led.length) s += ' It led to: ' + led.join('; ') + '.';
+  if (!from.length && why.length) s += ' Connected: ' + why.slice(0, 3).join('; ') + '.';
+  return s;
+}
+
+function itemCard(n, withNext) {
+  // Read every line as a sentence: "this → part of → Tidewatch", "App went blank → led to → this".
+  const ul = el('ul', { class: 'links' }, n.links.map(l => el('li', {},
+    l.direction === 'out'
+      ? [el('span', { class: 'meta' }, 'this '), el('span', { class: 'rel' }, '→ ' + l.relation + ' →'), ' ', el('button', { class: 'linkbtn', on: () => openItem(l.id, true) }, l.title)]
+      : [el('button', { class: 'linkbtn', on: () => openItem(l.id, true) }, l.title), ' ', el('span', { class: 'rel' }, '→ ' + l.relation + ' →'), el('span', { class: 'meta' }, ' this')],
+    withNext && l.next && l.next.length ? el('div', { class: 'next' }, l.next.slice(0, 4).map((x, i) => [i ? ' · ' : '', x.direction === 'out' ? '→ ' + x.relation + ' ' : '← ' + x.relation + ' ', x.title])) : null)));
+  return el('div', { class: 'item' }, el('h3', {}, typeTag(n.type), n.title), el('div', { class: 'meta' }, n.id + (n.date ? ' · ' + n.date : '') + ((n.tags || []).length ? ' · ' + n.tags.join(', ') : '')), el('p', { style: 'margin:8px 0 0' }, n.summary), n.links.length ? ul : el('p', { class: 'meta' }, 'No links yet.'));
+}
+
+$('ask').addEventListener('click', () => ask($('q').value));
+$('q').addEventListener('keydown', (e) => e.key === 'Enter' && ask($('q').value));
+
+// Explore
+let trail = [];
+function runSearch(q) {
+  if (!pack) return;
+  const hits = P.graph.search(pack, { query: q, limit: 8 });
+  $('hits').replaceChildren(...hits.map(h => el('li', {}, typeTag(h.type), el('button', { class: 'linkbtn', on: () => { trail = []; openItem(h.id, true); } }, h.title), el('span', { class: 'meta' }, '  ' + (h.date || '') + ' · ' + h.links + ' links'))));
+}
+function openItem(id, push) {
+  const n = P.graph.get(pack, { id, depth: 1 });
+  if (push) trail.push(n.title);
+  $('crumbs').textContent = trail.length > 1 ? 'Path: ' + trail.slice(-5).join('  →  ') : '';
+  $('view').replaceChildren(itemCard(n, false));
+  tabs.forEach(u => { $('b-' + u).setAttribute('aria-selected', String(u === 'explore')); $('t-' + u).classList.toggle('on', u === 'explore'); });
+}
+$('sq').addEventListener('input', (e) => runSearch(e.target.value));
+
+// Paste anywhere
+function renderMd() { if (pack) $('md').value = P.markdown.renderMarkdown(pack, { maxChars: Number($('budget').value) || Infinity }); }
+$('budget').addEventListener('change', renderMd);
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('md').value); $('copied').textContent = 'Copied.'; } catch { $('md').select(); $('copied').textContent = 'Press Ctrl+C to copy.'; }
+});
+</script>
+</body>
+</html>

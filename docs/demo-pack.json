@@ -1,0 +1,490 @@
+{
+  "portmem": "0.1",
+  "created": "2026-12-07",
+  "source": {
+    "kind": "manual",
+    "name": "Fictional demo person (Denise)",
+    "exported": "2026-12-07"
+  },
+  "profile": {
+    "summary": "Denise is a fictional student developer and weekend sailor who builds small, free tools for the local harbour. Not a real person; made for PortMem demos.",
+    "preferences": [
+      "Short answers with the reason first",
+      "Free and keyless services first",
+      "Plain HTML/CSS/JS, no build step"
+    ],
+    "rules": [
+      "Never suggest paid APIs without saying so",
+      "Test on a real phone before calling something done"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "d1",
+      "type": "project",
+      "title": "Tidewatch",
+      "summary": "A free web app that tells small-boat sailors whether the next three hours are safe to go out, from public tide and wind data. Live on GitHub Pages; about 400 weekly users.",
+      "date": "2026-06-02",
+      "tags": [
+        "web",
+        "sailing"
+      ]
+    },
+    {
+      "id": "d2",
+      "type": "event",
+      "title": "Stuck at sea when the wind turned",
+      "summary": "Spent two hours rowing back after a forecast app showed \"light wind\" for the whole day. The app showed a daily average, not the gust at 3 pm.",
+      "date": "2026-05-18",
+      "tags": [
+        "origin"
+      ]
+    },
+    {
+      "id": "d3",
+      "type": "decision",
+      "title": "Show the next three hours, not the day",
+      "summary": "Tidewatch shows a three-hour window with the worst gust, because daily averages hide exactly the moment that is dangerous.",
+      "date": "2026-05-25",
+      "tags": [
+        "ux"
+      ]
+    },
+    {
+      "id": "d4",
+      "type": "decision",
+      "title": "Moved from OpenWeather to Open-Meteo",
+      "summary": "OpenWeather free tier hit its call limit during a storm weekend and the app went blank. Open-Meteo needs no key and has hourly gusts.",
+      "date": "2026-07-14",
+      "tags": [
+        "api"
+      ]
+    },
+    {
+      "id": "d5",
+      "type": "event",
+      "title": "App went blank on the stormiest weekend",
+      "summary": "Traffic tripled on 12-13 July; the weather API returned 429 errors for nine hours. Users posted screenshots of an empty page.",
+      "date": "2026-07-13",
+      "tags": [
+        "outage"
+      ]
+    },
+    {
+      "id": "d6",
+      "type": "decision",
+      "title": "Cache forecasts for 20 minutes in the browser",
+      "summary": "Every visitor called the API on each page load. A 20-minute cache cut calls by about 90% and keeps the last forecast visible offline.",
+      "date": "2026-07-15",
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "d7",
+      "type": "idea",
+      "title": "Offline mode for the harbour",
+      "summary": "Phone signal is weak at the harbour. Idea: save the last forecast and tide table so the app still opens with no signal.",
+      "date": "2026-08-03",
+      "tags": [
+        "offline"
+      ]
+    },
+    {
+      "id": "d8",
+      "type": "decision",
+      "title": "Turned Tidewatch into an installable PWA",
+      "summary": "Added a service worker and manifest so the app installs on phones and opens offline with the cached forecast.",
+      "date": "2026-08-20",
+      "tags": [
+        "pwa"
+      ]
+    },
+    {
+      "id": "d9",
+      "type": "person",
+      "title": "Arda, harbour master",
+      "summary": "Runs the small harbour where Denise sails. Gave the most useful feedback: sailors need gusts in knots, not km/h.",
+      "tags": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "d10",
+      "type": "decision",
+      "title": "Knots by default, with a units switch",
+      "summary": "After Arda's feedback, wind is shown in knots by default; km/h and m/s are one tap away.",
+      "date": "2026-06-20",
+      "tags": [
+        "ux"
+      ]
+    },
+    {
+      "id": "d11",
+      "type": "idea",
+      "title": "Red / amber / green safety badge",
+      "summary": "A single coloured badge at the top: green safe, amber careful, red stay in. Thresholds set per boat size.",
+      "date": "2026-09-01",
+      "tags": [
+        "ux"
+      ]
+    },
+    {
+      "id": "d12",
+      "type": "decision",
+      "title": "Boat size changes the thresholds",
+      "summary": "A dinghy and a 7 m keelboat have different safe limits, so the badge asks for boat size once and remembers it.",
+      "date": "2026-09-10",
+      "tags": [
+        "ux"
+      ]
+    },
+    {
+      "id": "d13",
+      "type": "note",
+      "title": "Wind thresholds used in the badge",
+      "summary": "Dinghy: amber from 12 kn gusts, red from 18. Small keelboat: amber from 18, red from 25. Values are a starting point, not advice.",
+      "date": "2026-09-10",
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": "d14",
+      "type": "person",
+      "title": "Selin, beta tester",
+      "summary": "Kayaker who tested the PWA. Found that the badge ignored wave height, which matters more for kayaks than wind.",
+      "tags": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "d15",
+      "type": "idea",
+      "title": "Add wave height for paddlers",
+      "summary": "Open-Meteo has a marine endpoint with wave height. Paddlers would get their own thresholds.",
+      "date": "2026-10-05",
+      "tags": [
+        "marine"
+      ]
+    },
+    {
+      "id": "d16",
+      "type": "fact",
+      "title": "Stack: plain HTML, CSS and vanilla JS",
+      "summary": "No framework, no build step. Hosted on GitHub Pages. Chosen so the app stays fast on old phones and free to host.",
+      "date": "2026-06-02",
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "d17",
+      "type": "preference",
+      "title": "Free and keyless services first",
+      "summary": "Prefers APIs that need no key and no card, so users can fork the project and run it without signing up for anything.",
+      "tags": [
+        "principle"
+      ]
+    },
+    {
+      "id": "d18",
+      "type": "preference",
+      "title": "Short answers with the reason first",
+      "summary": "Wants the decision and the reason in one or two lines, then details only if asked.",
+      "tags": [
+        "style"
+      ]
+    },
+    {
+      "id": "d19",
+      "type": "preference",
+      "title": "Test on a real phone before shipping",
+      "summary": "Every release is opened on an old Android phone at the harbour before it goes live.",
+      "tags": [
+        "process"
+      ]
+    },
+    {
+      "id": "d20",
+      "type": "project",
+      "title": "Knot Cards",
+      "summary": "A printable deck of 24 sailing knot cards with QR codes to short animations. Made for the harbour's youth sailing club.",
+      "date": "2026-10-20",
+      "tags": [
+        "print"
+      ]
+    },
+    {
+      "id": "d21",
+      "type": "event",
+      "title": "Youth club asked for something they can hold",
+      "summary": "The club's coach said kids forget knots between sessions and phones are not allowed on the boats.",
+      "date": "2026-10-12",
+      "tags": [
+        "origin"
+      ]
+    },
+    {
+      "id": "d22",
+      "type": "decision",
+      "title": "Print, not an app",
+      "summary": "Knot Cards is a PDF to print and laminate, because phones stay ashore during lessons.",
+      "date": "2026-10-14",
+      "tags": [
+        "format"
+      ]
+    },
+    {
+      "id": "d23",
+      "type": "person",
+      "title": "Coach Ece",
+      "summary": "Runs the youth sailing club. Asked for Knot Cards and tests every card with the kids.",
+      "tags": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "d24",
+      "type": "idea",
+      "title": "Push alerts when conditions turn red",
+      "summary": "Considered sending phone alerts. Dropped for now: alerts without an action make people anxious, and the app is checked before going out anyway.",
+      "date": "2026-09-15",
+      "tags": [
+        "dropped"
+      ]
+    },
+    {
+      "id": "d25",
+      "type": "decision",
+      "title": "No user accounts",
+      "summary": "Boat size and units are stored on the phone. No sign-up, no server, nothing to leak.",
+      "date": "2026-09-10",
+      "tags": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "d26",
+      "type": "event",
+      "title": "Featured in a local sailing newsletter",
+      "summary": "The regional sailing association linked Tidewatch in its October newsletter; weekly users went from about 150 to about 400.",
+      "date": "2026-10-08",
+      "tags": [
+        "growth"
+      ]
+    },
+    {
+      "id": "d27",
+      "type": "idea",
+      "title": "Translate Tidewatch to Greek and Turkish",
+      "summary": "Many visitors after the newsletter came from Greek and Turkish coasts. Strings are already in one file, so translation is cheap.",
+      "date": "2026-10-30",
+      "tags": [
+        "i18n"
+      ]
+    },
+    {
+      "id": "d28",
+      "type": "note",
+      "title": "Next steps for Tidewatch",
+      "summary": "1) Wave height for paddlers. 2) Greek and Turkish translations. 3) Ask Arda whether the harbour wants a printed QR sign.",
+      "date": "2026-11-20",
+      "tags": [
+        "todo"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "d2",
+      "to": "d1",
+      "relation": "led to"
+    },
+    {
+      "from": "d2",
+      "to": "d3",
+      "relation": "led to"
+    },
+    {
+      "from": "d3",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d5",
+      "to": "d4",
+      "relation": "led to"
+    },
+    {
+      "from": "d5",
+      "to": "d6",
+      "relation": "led to"
+    },
+    {
+      "from": "d4",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d6",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d6",
+      "to": "d7",
+      "relation": "led to"
+    },
+    {
+      "from": "d7",
+      "to": "d8",
+      "relation": "led to"
+    },
+    {
+      "from": "d8",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d9",
+      "to": "d1",
+      "relation": "gave feedback on"
+    },
+    {
+      "from": "d9",
+      "to": "d10",
+      "relation": "led to"
+    },
+    {
+      "from": "d10",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d11",
+      "to": "d12",
+      "relation": "led to"
+    },
+    {
+      "from": "d12",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d13",
+      "to": "d12",
+      "relation": "part of"
+    },
+    {
+      "from": "d14",
+      "to": "d8",
+      "relation": "gave feedback on"
+    },
+    {
+      "from": "d14",
+      "to": "d15",
+      "relation": "led to"
+    },
+    {
+      "from": "d15",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d16",
+      "to": "d1",
+      "relation": "used by"
+    },
+    {
+      "from": "d17",
+      "to": "d4",
+      "relation": "led to"
+    },
+    {
+      "from": "d17",
+      "to": "d16",
+      "relation": "led to"
+    },
+    {
+      "from": "d17",
+      "to": "d25",
+      "relation": "led to"
+    },
+    {
+      "from": "d19",
+      "to": "d8",
+      "relation": "used by"
+    },
+    {
+      "from": "d21",
+      "to": "d20",
+      "relation": "led to"
+    },
+    {
+      "from": "d21",
+      "to": "d22",
+      "relation": "led to"
+    },
+    {
+      "from": "d22",
+      "to": "d20",
+      "relation": "part of"
+    },
+    {
+      "from": "d23",
+      "to": "d20",
+      "relation": "gave feedback on"
+    },
+    {
+      "from": "d9",
+      "to": "d23",
+      "relation": "introduced"
+    },
+    {
+      "from": "d24",
+      "to": "d11",
+      "relation": "replaced by"
+    },
+    {
+      "from": "d25",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d26",
+      "to": "d27",
+      "relation": "led to"
+    },
+    {
+      "from": "d26",
+      "to": "d1",
+      "relation": "about"
+    },
+    {
+      "from": "d27",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d28",
+      "to": "d1",
+      "relation": "part of"
+    },
+    {
+      "from": "d28",
+      "to": "d15",
+      "relation": "mentions"
+    },
+    {
+      "from": "d28",
+      "to": "d27",
+      "relation": "mentions"
+    },
+    {
+      "from": "d28",
+      "to": "d9",
+      "relation": "mentions"
+    }
+  ]
+}
