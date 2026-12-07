@@ -9,6 +9,8 @@
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
 //   portmem install [--memory pack.json] [--only cursor,vscode]   add PortMem to every MCP client on this computer
 //   portmem uninstall                      remove it again (your memory file is kept)
+//   portmem update                         get the newest code from GitHub (alias: upgrade, --update)
+//   portmem help | --help | -h             show all commands;  portmem --version
 //   portmem serve <pack.json>              run the MCP server over stdio (Claude Desktop, Cursor...)
 //   portmem serve-http <pack.json> [--port 8787] [--host 127.0.0.1] [--forward http://127.0.0.1:3333]
 //                                          MCP over HTTP; token from PORTMEM_TOKEN; --forward shares one tunnel
@@ -42,10 +44,66 @@ function finish(args, { pack, skipped }) {
   console.error(pack.nodes.length + ' items, ' + pack.edges.length + ' links' + (skipped ? ', ' + skipped + ' skipped (empty or looked like a secret)' : '') + '.');
 }
 
+const HELP = `PortMem: carry your AI memory, with its links, to any assistant.
+
+Usage: portmem <command> [options]     (or: npx github:oomer583/portmem <command>)
+
+Move your memory
+  prompt                          Print the prompt to paste into the assistant you are leaving
+  from-answer <answer.txt>        Turn that assistant's answer into a memory file
+                                  -o pack.json   --name ChatGPT
+  render <pack.json>              Make a text you can paste into any assistant
+                                  --max-chars 12000   -o context.md
+  from-octo <memory.json>         Import an Octo-Arms memory file   -o pack.json
+  validate <pack.json>            Check a memory file
+
+Connect it to your AI apps
+  install                         Add PortMem to every MCP app on this computer
+                                  --memory pack.json   --only cursor,vscode
+                                  Apps: claude-desktop, claude-code, cursor, vscode,
+                                        windsurf, gemini-cli, codex
+  uninstall                       Remove it from all apps (your memory file is kept)
+
+Run the server yourself
+  serve <pack.json>               MCP over stdio (what the apps start)
+  serve-http <pack.json>          MCP over HTTP for remote apps; token in PORTMEM_TOKEN
+                                  --port 8787   --host 127.0.0.1   --forward http://127.0.0.1:3333
+
+Keep it up to date
+  update                          Get the newest version from GitHub (also: upgrade, --update)
+  --version                       Show the installed version
+
+  help, --help, -h                Show this menu
+
+Add -o <file> to write output to a file.  More: https://github.com/oomer583/portmem`;
+
 function main(argv) {
   const [cmd, file, ...rest] = argv;
   const args = [file, ...rest];
   switch (cmd) {
+    case undefined:
+    case 'help':
+    case '--help':
+    case '-h':
+      console.log(HELP);
+      return 0;
+    case '--version':
+    case '-v':
+    case 'version': {
+      const v = require('../src/update').version();
+      console.log('portmem ' + v.version + (v.commit ? ' (' + v.commit + ')' : ''));
+      return 0;
+    }
+    case 'update':
+    case 'upgrade':
+    case '--update':
+    case '--upgrade': {
+      console.log('Checking GitHub for a newer version...');
+      const r = require('../src/update').update();
+      if (!r.changed) console.log('Already up to date (' + r.after + ').');
+      else console.log('Updated ' + r.before + ' -> ' + r.after + '.\nRestart your AI apps (and the PortMem task on a server) to use the new version.');
+      return 0;
+    }
     case 'prompt':
       process.stdout.write(EXPORT_PROMPT + '\n');
       return 0;
@@ -104,10 +162,9 @@ function main(argv) {
       return 0;
     }
     default:
-      console.log('PortMem: carry your AI memory, with its links, to any assistant.\n\n' +
-        'Commands: install | uninstall | prompt | from-answer <file> | from-octo <file> | validate <file> | render <file> [--max-chars N] | serve <pack.json> | serve-http <pack.json>\n' +
-        'Add -o <file> to write output to a file.');
-      return cmd ? 1 : 0;
+      console.log('Unknown command: ' + cmd + '\n');
+      console.log(HELP);
+      return 1;
   }
 }
 

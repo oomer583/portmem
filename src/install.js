@@ -31,6 +31,12 @@ function copyApp(from, to) {
   for (const part of ['bin', 'src', 'package.json', 'LICENSE']) {
     fs.cpSync(path.join(from, part), path.join(to, part), { recursive: true });
   }
+  // Remember which version this is, so `portmem update` and `--version` work in the copy.
+  let commit = null;
+  try { commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch {
+    if (fs.existsSync(path.join(from, '.commit'))) commit = fs.readFileSync(path.join(from, '.commit'), 'utf8').trim();
+  }
+  if (commit) fs.writeFileSync(path.join(to, '.commit'), commit);
 }
 
 function backup(file) {

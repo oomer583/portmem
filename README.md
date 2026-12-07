@@ -101,6 +101,7 @@ Finds the MCP apps on your computer (Claude Desktop, Claude Code, Cursor, VS Cod
 to each in its own format. Other servers in those files are kept, each file is backed up first (`*.before-portmem`),
 and files it cannot read safely are skipped, not rewritten. Memory goes to `~/.portmem/pack.json` (change with `--memory`).
 Undo with `npx github:oomer583/portmem uninstall`; your memory file stays.
+Every command: `npx github:oomer583/portmem --help`. Newest version: `npx github:oomer583/portmem update`.
 
 Only want it in one app? Use `--only <id>`:
 
