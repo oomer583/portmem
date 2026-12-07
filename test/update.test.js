@@ -72,3 +72,17 @@ test('a failed update leaves the installed copy untouched', () => {
   assert.strictEqual(fs.readFileSync(path.join(app, '.commit'), 'utf8'), 'old1234');
   assert.ok(!fs.existsSync(app + '.new'));
 });
+
+test('update run from a temporary npx folder targets the installed copy', () => {
+  const { resolveRoot } = require('../src/update');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'portmem-rr-'));
+  const npxCopy = path.join(home, 'npx-cache', 'portmem');
+  fs.mkdirSync(npxCopy, { recursive: true });
+  assert.throws(() => resolveRoot(npxCopy, home), /not installed/);
+  const app = path.join(home, '.portmem', 'app');
+  fs.mkdirSync(app, { recursive: true });
+  assert.strictEqual(resolveRoot(npxCopy, home), app);
+  assert.strictEqual(resolveRoot(app, home), app);
+  fs.mkdirSync(path.join(npxCopy, '.git'));
+  assert.strictEqual(resolveRoot(npxCopy, home), npxCopy, 'a git checkout updates itself');
+});

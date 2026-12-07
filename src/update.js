@@ -5,6 +5,7 @@
 //   and only then swap it in. If anything fails, the old copy stays untouched.
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
@@ -25,11 +26,21 @@ function version(root = ROOT) {
   return { version: pkg, commit };
 }
 
+// Which copy to update: this one if it is a git checkout or the installed copy;
+// otherwise (e.g. run through npx from a temporary folder) the installed copy in ~/.portmem/app.
+function resolveRoot(here = ROOT, home = os.homedir()) {
+  const installed = path.join(home, '.portmem', 'app');
+  if (fs.existsSync(path.join(here, '.git'))) return here;
+  if (path.resolve(here) === path.resolve(installed)) return here;
+  if (fs.existsSync(installed)) return installed;
+  throw new Error('PortMem is not installed yet. Run: npx -y github:oomer583/portmem install');
+}
+
 function hasGit() {
   try { git(['--version']); return true; } catch { return false; }
 }
 
-function update({ root = ROOT, url = REPO_URL, node = process.execPath } = {}) {
+function update({ root = resolveRoot(), url = REPO_URL, node = process.execPath } = {}) {
   if (!hasGit()) throw new Error('git is needed for updates. Install it from https://git-scm.com, or run: npx -y github:oomer583/portmem install');
   const before = version(root).commit;
 
@@ -63,4 +74,4 @@ function update({ root = ROOT, url = REPO_URL, node = process.execPath } = {}) {
   }
 }
 
-module.exports = { update, version, REPO_URL };
+module.exports = { update, version, resolveRoot, REPO_URL };
