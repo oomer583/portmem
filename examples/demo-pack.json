@@ -3,11 +3,11 @@
   "created": "2026-12-07",
   "source": {
     "kind": "manual",
-    "name": "Fictional demo person (Deniz)",
+    "name": "Fictional demo person (Denise)",
     "exported": "2026-12-07"
   },
   "profile": {
-    "summary": "Deniz is a fictional student developer and weekend sailor who builds small, free tools for the local harbour. Not a real person; made for PortMem demos.",
+    "summary": "Denise is a fictional student developer and weekend sailor who builds small, free tools for the local harbour. Not a real person; made for PortMem demos.",
     "preferences": [
       "Short answers with the reason first",
       "Free and keyless services first",
@@ -104,7 +104,7 @@
       "id": "d9",
       "type": "person",
       "title": "Arda, harbour master",
-      "summary": "Runs the small harbour where Deniz sails. Gave the most useful feedback: sailors need gusts in knots, not km/h.",
+      "summary": "Runs the small harbour where Denise sails. Gave the most useful feedback: sailors need gusts in knots, not km/h.",
       "tags": [
         "feedback"
       ]

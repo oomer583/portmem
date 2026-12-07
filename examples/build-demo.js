@@ -1,6 +1,6 @@
 'use strict';
 // Builds examples/demo-pack.json: a FICTIONAL person for demos and screenshots.
-// "Deniz" does not exist. Every name, project and event here is invented.
+// "Denise" does not exist. Every name, project and event here is invented.
 //   node examples/build-demo.js
 
 const fs = require('fs');
@@ -19,7 +19,7 @@ const nodes = [
   n('d6', 'decision', 'Cache forecasts for 20 minutes in the browser', 'Every visitor called the API on each page load. A 20-minute cache cut calls by about 90% and keeps the last forecast visible offline.', '2026-07-15', ['performance']),
   n('d7', 'idea', 'Offline mode for the harbour', 'Phone signal is weak at the harbour. Idea: save the last forecast and tide table so the app still opens with no signal.', '2026-08-03', ['offline']),
   n('d8', 'decision', 'Turned Tidewatch into an installable PWA', 'Added a service worker and manifest so the app installs on phones and opens offline with the cached forecast.', '2026-08-20', ['pwa']),
-  n('d9', 'person', 'Arda, harbour master', 'Runs the small harbour where Deniz sails. Gave the most useful feedback: sailors need gusts in knots, not km/h.', null, ['feedback']),
+  n('d9', 'person', 'Arda, harbour master', 'Runs the small harbour where Denise sails. Gave the most useful feedback: sailors need gusts in knots, not km/h.', null, ['feedback']),
   n('d10', 'decision', 'Knots by default, with a units switch', 'After Arda\'s feedback, wind is shown in knots by default; km/h and m/s are one tap away.', '2026-06-20', ['ux']),
   n('d11', 'idea', 'Red / amber / green safety badge', 'A single coloured badge at the top: green safe, amber careful, red stay in. Thresholds set per boat size.', '2026-09-01', ['ux']),
   n('d12', 'decision', 'Boat size changes the thresholds', 'A dinghy and a 7 m keelboat have different safe limits, so the badge asks for boat size once and remembers it.', '2026-09-10', ['ux']),
@@ -64,9 +64,9 @@ const edges = [
 const pack = {
   portmem: VERSION,
   created: '2026-12-07',
-  source: { kind: 'manual', name: 'Fictional demo person (Deniz)', exported: '2026-12-07' },
+  source: { kind: 'manual', name: 'Fictional demo person (Denise)', exported: '2026-12-07' },
   profile: {
-    summary: 'Deniz is a fictional student developer and weekend sailor who builds small, free tools for the local harbour. Not a real person; made for PortMem demos.',
+    summary: 'Denise is a fictional student developer and weekend sailor who builds small, free tools for the local harbour. Not a real person; made for PortMem demos.',
     preferences: ['Short answers with the reason first', 'Free and keyless services first', 'Plain HTML/CSS/JS, no build step'],
     rules: ['Never suggest paid APIs without saying so', 'Test on a real phone before calling something done'],
   },
