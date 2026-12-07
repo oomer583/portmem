@@ -46,7 +46,7 @@ function finish(args, { pack, skipped }) {
 
 const HELP = `PortMem: carry your AI memory, with its links, to any assistant.
 
-Usage: portmem <command> [options]     (or: npx github:oomer583/portmem <command>)
+Usage: portmem <command> [options]     (or: npx -y github:oomer583/portmem <command>)
 
 Move your memory
   prompt                          Print the prompt to paste into the assistant you are leaving

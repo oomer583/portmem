@@ -60,7 +60,7 @@ Rules:
 Save the assistant's answer as `answer.txt`, then run:
 
 ```bash
-npx github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
+npx -y github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
 ```
 
 ### Step 3: Paste your memory into any other assistant
@@ -68,13 +68,13 @@ npx github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
 This makes `context.md`, a text you can paste into any chat, custom instructions or project:
 
 ```bash
-npx github:oomer583/portmem render pack.json --max-chars 12000 -o context.md
+npx -y github:oomer583/portmem render pack.json --max-chars 12000 -o context.md
 ```
 
 ### Or: keep it as live memory in your apps
 
 ```bash
-npx github:oomer583/portmem install --memory pack.json
+npx -y github:oomer583/portmem install --memory pack.json
 ```
 
 ## A prompt carries you. MCP remembers you.
@@ -94,57 +94,57 @@ Tools the server gives the assistant: `portmem_profile`, `portmem_search`, `port
 ### Connect it: one command, every app
 
 ```bash
-npx github:oomer583/portmem install
+npx -y github:oomer583/portmem install
 ```
 
 Finds the MCP apps on your computer (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Codex) and adds PortMem
 to each in its own format. Other servers in those files are kept, each file is backed up first (`*.before-portmem`),
 and files it cannot read safely are skipped, not rewritten. Memory goes to `~/.portmem/pack.json` (change with `--memory`).
-Undo with `npx github:oomer583/portmem uninstall`; your memory file stays.
-Every command: `npx github:oomer583/portmem --help`. Newest version: `npx github:oomer583/portmem update`.
+Undo with `npx -y github:oomer583/portmem uninstall`; your memory file stays.
+Every command: `npx -y github:oomer583/portmem --help`. Newest version: `npx -y github:oomer583/portmem update`.
 
 Only want it in one app? Use `--only <id>`:
 
 #### Claude Desktop
 
 ```bash
-npx github:oomer583/portmem install --only claude-desktop
+npx -y github:oomer583/portmem install --only claude-desktop
 ```
 
 #### Claude Code
 
 ```bash
-npx github:oomer583/portmem install --only claude-code
+npx -y github:oomer583/portmem install --only claude-code
 ```
 
 #### Cursor
 
 ```bash
-npx github:oomer583/portmem install --only cursor
+npx -y github:oomer583/portmem install --only cursor
 ```
 
 #### VS Code
 
 ```bash
-npx github:oomer583/portmem install --only vscode
+npx -y github:oomer583/portmem install --only vscode
 ```
 
 #### Windsurf
 
 ```bash
-npx github:oomer583/portmem install --only windsurf
+npx -y github:oomer583/portmem install --only windsurf
 ```
 
 #### Gemini CLI
 
 ```bash
-npx github:oomer583/portmem install --only gemini-cli
+npx -y github:oomer583/portmem install --only gemini-cli
 ```
 
 #### Codex
 
 ```bash
-npx github:oomer583/portmem install --only codex
+npx -y github:oomer583/portmem install --only codex
 ```
 
 Several at once: `--only cursor,vscode`.

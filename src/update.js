@@ -30,7 +30,7 @@ function hasGit() {
 }
 
 function update({ root = ROOT, url = REPO_URL, node = process.execPath } = {}) {
-  if (!hasGit()) throw new Error('git is needed for updates. Install it from https://git-scm.com, or run: npx github:oomer583/portmem install');
+  if (!hasGit()) throw new Error('git is needed for updates. Install it from https://git-scm.com, or run: npx -y github:oomer583/portmem install');
   const before = version(root).commit;
 
   if (fs.existsSync(path.join(root, '.git'))) {
