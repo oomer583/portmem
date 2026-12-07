@@ -7,7 +7,7 @@ const { emptyPack, looksSecret, NODE_TYPES } = require('../pack');
 
 const EXPORT_PROMPT = `I am moving to another AI assistant and want to take what you know about me with me.
 
-Write everything you remember about me from our conversations and your memory, as ONE JSON code block and nothing else. Use exactly this shape:
+Write everything you remember about me from our conversations and your memory as JSON. If you can create files, give it as a downloadable file named portmem-export.json; otherwise as ONE JSON code block and nothing else. Use exactly this shape:
 
 \`\`\`json
 {
@@ -28,7 +28,7 @@ Write everything you remember about me from our conversations and your memory, a
 Rules:
 - "type" is one of: ${NODE_TYPES.join(', ')}.
 - Add an edge whenever two items are connected: a decision that came from an event ("led to"), a task that belongs to a project ("part of"), a tool a project uses ("uses"), something that replaced something else ("replaced by"). The links matter as much as the items.
-- Leave "date" out if you do not know it. Do not invent facts.
+- "date" is when the thing happened. Leave it out if you do not know it; never use today's date as a placeholder. Do not invent facts.
 - Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
 - Leave out personal details: health and medical information, body measurements, income and money, family matters and daily routines.
 # Want those personal details in your memory too? Delete the line above before pasting.`;
@@ -83,4 +83,24 @@ function fromExportAnswer(text, { name = 'Chatbot' } = {}) {
   return { pack, skipped };
 }
 
-module.exports = { EXPORT_PROMPT, extractJson, fromExportAnswer };
+// Find the newest portmem-export file the browser saved (Downloads first, then Desktop, then here).
+// Browsers rename repeats to "portmem-export (1).json", so match the start of the name.
+function findExportFile({ home = require('os').homedir(), cwd = process.cwd() } = {}) {
+  const fs = require('fs');
+  const path = require('path');
+  const dirs = [path.join(home, 'Downloads'), path.join(home, 'Desktop'), cwd];
+  let best = null;
+  for (const dir of dirs) {
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch { continue; }
+    for (const name of names) {
+      if (!/^portmem-export.*\.(json|txt)$/i.test(name)) continue;
+      const file = path.join(dir, name);
+      const t = fs.statSync(file).mtimeMs;
+      if (!best || t > best.t) best = { file, t };
+    }
+  }
+  return best && best.file;
+}
+
+module.exports = { findExportFile, EXPORT_PROMPT, extractJson, fromExportAnswer };

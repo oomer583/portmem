@@ -97,3 +97,23 @@ test('the export prompt leaves out personal details by default, with a line the 
   assert.ok(i > 0, 'privacy rule exists on one line');
   assert.match(lines[i + 1], /^# .*Delete the line above/);
 });
+
+test('the export prompt offers a file and forbids today as a fake date', () => {
+  assert.match(EXPORT_PROMPT, /portmem-export\.json/);
+  assert.match(EXPORT_PROMPT, /never use today's date/);
+});
+
+test('findExportFile picks the newest portmem-export file from Downloads or Desktop', () => {
+  const { findExportFile } = require('../src/adapters/export-prompt');
+  const os = require('os');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'portmem-dl-'));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'portmem-cwd-'));
+  assert.strictEqual(findExportFile({ home, cwd }), null);
+  fs.mkdirSync(path.join(home, 'Downloads')); fs.mkdirSync(path.join(home, 'Desktop'));
+  const a = path.join(home, 'Downloads', 'portmem-export.json');
+  const b = path.join(home, 'Desktop', 'portmem-export (1).json');
+  fs.writeFileSync(a, '{}'); fs.writeFileSync(b, '{}');
+  fs.writeFileSync(path.join(home, 'Downloads', 'other.json'), '{}');
+  fs.utimesSync(a, new Date(1000), new Date(1000));
+  assert.strictEqual(findExportFile({ home, cwd }), b);
+});

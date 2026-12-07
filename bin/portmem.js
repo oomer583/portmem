@@ -3,7 +3,7 @@
 // PortMem command line. No dependencies.
 //
 //   portmem prompt                         print the export prompt to paste into your old assistant
-//   portmem from-answer <answer.txt> [-o pack.json] [--name ChatGPT]
+//   portmem from-answer [answer.txt] [-o pack.json] [--name ChatGPT]   no file: newest portmem-export in Downloads/Desktop
 //   portmem from-octo <memory.json>  [-o pack.json] [--name Jarvis]
 //   portmem validate <pack.json>
 //   portmem render <pack.json> [--max-chars 12000] [-o context.md]
@@ -18,7 +18,7 @@
 const fs = require('fs');
 const { validate } = require('../src/pack');
 const { fromOctoArms } = require('../src/adapters/octo-arms');
-const { EXPORT_PROMPT, fromExportAnswer } = require('../src/adapters/export-prompt');
+const { EXPORT_PROMPT, fromExportAnswer, findExportFile } = require('../src/adapters/export-prompt');
 const { renderMarkdown } = require('../src/render/markdown');
 
 function opt(args, flag) {
@@ -50,8 +50,9 @@ Usage: portmem <command> [options]     (or: npx -y github:oomer583/portmem <comm
 
 Move your memory
   prompt                          Print the prompt to paste into the assistant you are leaving
-  from-answer <answer.txt>        Turn that assistant's answer into a memory file
-                                  -o pack.json   --name ChatGPT
+  from-answer [answer.txt]        Turn that assistant's answer into a memory file
+                                  No file given: uses the newest portmem-export file
+                                  in Downloads or Desktop.   -o pack.json   --name ChatGPT
   render <pack.json>              Make a text you can paste into any assistant
                                   --max-chars 12000   -o context.md
   from-octo <memory.json>         Import an Octo-Arms memory file   -o pack.json
@@ -107,10 +108,16 @@ function main(argv) {
     case 'prompt':
       process.stdout.write(EXPORT_PROMPT + '\n');
       return 0;
-    case 'from-answer':
-      if (!file) throw new Error('usage: portmem from-answer <answer.txt> [-o pack.json]');
-      finish(args, fromExportAnswer(fs.readFileSync(file, 'utf8'), { name: opt(args, '--name') }));
+    case 'from-answer': {
+      let src = file && !file.startsWith('-') ? file : null;
+      if (!src) {
+        src = findExportFile();
+        if (!src) throw new Error('No file given and no portmem-export file found in Downloads, Desktop or this folder.\nusage: portmem from-answer <answer.txt> [-o pack.json]');
+        console.error('Using ' + src);
+      }
+      finish(args, fromExportAnswer(fs.readFileSync(src, 'utf8'), { name: opt(args, '--name') }));
       return 0;
+    }
     case 'from-octo':
       if (!file) throw new Error('usage: portmem from-octo <memory.json> [-o pack.json]');
       finish(args, fromOctoArms(readJson(file), { name: opt(args, '--name') }));

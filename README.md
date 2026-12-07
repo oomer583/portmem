@@ -32,7 +32,7 @@ It leaves out personal details such as health, family and income. Want them in y
 ````text
 I am moving to another AI assistant and want to take what you know about me with me.
 
-Write everything you remember about me from our conversations and your memory, as ONE JSON code block and nothing else. Use exactly this shape:
+Write everything you remember about me from our conversations and your memory as JSON. If you can create files, give it as a downloadable file named portmem-export.json; otherwise as ONE JSON code block and nothing else. Use exactly this shape:
 
 ```json
 {
@@ -53,7 +53,7 @@ Write everything you remember about me from our conversations and your memory, a
 Rules:
 - "type" is one of: event, project, decision, idea, person, note, preference, fact.
 - Add an edge whenever two items are connected: a decision that came from an event ("led to"), a task that belongs to a project ("part of"), a tool a project uses ("uses"), something that replaced something else ("replaced by"). The links matter as much as the items.
-- Leave "date" out if you do not know it. Do not invent facts.
+- "date" is when the thing happened. Leave it out if you do not know it; never use today's date as a placeholder. Do not invent facts.
 - Never include passwords, API keys, tokens, addresses, phone numbers or e-mail addresses.
 - Leave out personal details: health and medical information, body measurements, income and money, family matters and daily routines.
 # Want those personal details in your memory too? Delete the line above before pasting.
@@ -61,11 +61,13 @@ Rules:
 
 ### Step 2: Turn the answer into a memory file
 
-Save the assistant's answer as `answer.txt`, then run:
+If the assistant gave you a file, it is already in your Downloads folder. If it gave you a code block, copy it into a file named `portmem-export.txt` in Downloads. Then run:
 
 ```bash
-npx -y github:oomer583/portmem from-answer answer.txt -o pack.json --name ChatGPT
+npx -y github:oomer583/portmem from-answer -o pack.json --name ChatGPT
 ```
+
+It finds the newest `portmem-export` file in Downloads or Desktop by itself. A file somewhere else? Put its path after `from-answer`.
 
 ### Step 3: Paste your memory into any other assistant
 
