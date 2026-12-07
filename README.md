@@ -11,7 +11,7 @@ PortMem moves your memory as a small graph:
 
 1. **Get it out of any assistant.** No API and no MCP needed: paste one prompt into your old assistant
    (`portmem prompt`), copy the answer back (`portmem from-answer`). Or read a memory store directly
-   (Octo-Arms / Jarvis today; more adapters coming).
+   ([Octo-Arms](https://github.com/oomer583/Octo-arms-mcp) today; more adapters coming).
 2. **Keep it as one open file**, a *context pack* ([spec](spec/context-pack-v0.1.md)): items, links and a short profile.
    Secrets are refused.
 3. **Give it to any assistant**, in one of two ways:
@@ -208,7 +208,7 @@ cd portmem
 npm test
 ```
 
-Import an Octo-Arms memory file:
+Import an [Octo-Arms](https://github.com/oomer583/Octo-arms-mcp) memory file:
 
 ```bash
 node bin/portmem.js from-octo memory.json -o pack.json --name Jarvis
