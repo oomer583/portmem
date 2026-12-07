@@ -148,7 +148,8 @@ function main(argv) {
     case 'serve': {
       if (!file) throw new Error('usage: portmem serve <pack.json>');
       require('../src/mcp/stdio').serveStdio(file);
-      console.error('PortMem MCP server running on stdio for ' + file);
+      // Only for a person in a terminal: apps show anything on stderr as a warning.
+      if (process.stdin.isTTY) console.error('PortMem MCP server running on stdio for ' + file);
       return 0;
     }
     case 'serve-http': {
