@@ -101,7 +101,7 @@ function main(argv) {
       console.log('Checking GitHub for a newer version...');
       const r = require('../src/update').update();
       if (!r.changed) console.log('Already up to date (' + r.after + ').');
-      else console.log('Updated ' + r.before + ' -> ' + r.after + '.\nRestart your AI apps (and the PortMem task on a server) to use the new version.');
+      else console.log((r.before ? 'Updated ' + r.before + ' -> ' + r.after : 'Updated to ' + r.after) + '.\nRestart your AI apps (and the PortMem task on a server) to use the new version.');
       return 0;
     }
     case 'prompt':
